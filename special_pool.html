@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프리미엄 풀빌라 템플릿</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@200;300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        /* =========================================
+           [공통 CSS 모듈] 시작 (물리적 고정 구역)
+        ========================================= */
+        :root {
+            --point-color: #c9ab81;
+            --bg-dark: #111;
+            --bg-light: #fff;
+            --font-eng: 'Montserrat', sans-serif;
+            --font-kor: 'Noto Sans KR', sans-serif;
+            --font-serif: 'Noto Serif KR', serif;
+            --text-main: #333;
+            --text-muted: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-kor);
+            background: #f9f7f6;
+            color: #666;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 50px;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-family: var(--font-eng);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .gnb {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90px;
+            z-index: 10;
+        }
+
+        .gnb>li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .gnb>li>a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .util {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .util-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .util-menu>li>a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-family: var(--font-kor);
+            font-weight: 400;
+            color: #fff;
+            transition: 0.3s;
+            letter-spacing: -0.5px;
+        }
+
+        .util-menu>li>a i {
+            font-size: 18px;
+        }
+
+        @media (min-width: 769px) {
+            .header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 90px;
+                background: transparent;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .header.scrolled::before {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom-color: #eee;
+            }
+
+            .header:hover::before {
+                height: 320px;
+                background: #fff;
+                border-bottom-color: #eee;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            }
+
+            .header.scrolled .logo,
+            .header.scrolled .gnb>li>a,
+            .header.scrolled .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .logo,
+            .header:hover .gnb>li>a,
+            .header:hover .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .gnb>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .header:hover .util-menu>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .sub-menu {
+                position: absolute;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+                padding-top: 15px;
+                text-align: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+            }
+
+            .header:hover .sub-menu {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sub-menu li a {
+                display: block;
+                padding: 10px 15px;
+                font-size: 13px;
+                color: #666;
+                transition: 0.3s;
+                font-weight: 300;
+            }
+
+            .sub-menu li a:hover {
+                color: var(--point-color);
+                font-weight: 500;
+            }
+        }
+
+        /* 수정사항 1 & 2: 모바일 헤더 투명화 및 퀵메뉴 네비게이션 그룹 추가 */
+        .mobile-nav-group {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: var(--font-eng);
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            height: 100%;
+        }
+
+        .menu-btn .lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-btn .lines span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            transition: 0.3s;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(25, 25, 25, 0.98);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mo-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 20px;
+            align-items: flex-start;
+        }
+
+        .mo-close {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mo-close-icon {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .mo-close-icon::before,
+        .mo-close-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #fff;
+        }
+
+        .mo-close-icon::before {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mo-close-icon::after {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .mo-close span {
+            font-size: 10px;
+            margin-top: 5px;
+            font-family: var(--font-eng);
+            letter-spacing: 1px;
+        }
+
+        .mo-logo {
+            font-family: var(--font-eng);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .mo-util {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mo-util a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            gap: 5px;
+            color: #fff;
+        }
+
+        .mo-util a i {
+            font-size: 20px;
+        }
+
+        .mo-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            margin-top: -30px;
+        }
+
+        .mo-nav-item {
+            text-align: center;
+        }
+
+        .mo-nav-item h3 {
+            font-family: var(--font-eng);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .mo-sub {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mo-sub a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .mo-sub a:hover {
+            color: var(--point-color);
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 30px;
+            }
+        }
+
+        /* 모바일 헤더 전면 개편 (투명도 유지 및 퀵메뉴 노출) */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+                height: 70px;
+                background: transparent;
+                align-items: center;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid transparent;
+            }
+
+            .header.scrolled {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .logo {
+                font-size: 18px;
+                color: #fff !important;
+                height: auto;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .logo {
+                color: #333 !important;
+            }
+
+            .gnb,
+            .util {
+                display: none;
+            }
+
+            .mobile-nav-group {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+            }
+
+            .mobile-quick-links {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .mobile-quick-links a {
+                color: #fff;
+                font-size: 18px;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            .header.scrolled .mobile-quick-links a {
+                color: #333;
+            }
+
+            .menu-btn {
+                display: flex;
+                color: #fff !important;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .menu-btn {
+                color: #333 !important;
+            }
+        }
+
+        /* =========================================
+           [공통 CSS 모듈] 끝
+        ========================================= */
+
+        /* =========================================
+           [Room 1 페이지 본문 레이아웃]
+        ========================================= */
+
+        /* 메인 슬라이드 */
+        .room-hero {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .heroSwiper {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .heroSwiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .room-hero .slide-text1 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            pointer-events: none;
+        }
+
+        .room-hero .slide-text1 h1 {
+            font-family: 'Aboreto', cursive;
+            font-size: 64px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .room-hero .slide-text1 p {
+            font-family: var(--font-kor);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .room-hero .slide-text1 p small {
+            color: var(--point-color);
+            margin: 0 10px;
+        }
+
+        .swiper-button-next.hero-btn,
+        .swiper-button-prev.hero-btn {
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+            z-index: 99;
+            pointer-events: auto;
+        }
+
+        .swiper-button-next.hero-btn:hover,
+        .swiper-button-prev.hero-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .swiper-button-next.hero-btn:after,
+        .swiper-button-prev.hero-btn:after {
+            font-size: 20px;
+        }
+
+        /* 히어로 페이지네이션 스타일 */
+        .hero-pagination {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            color: #fff;
+            font-family: var(--font-eng);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            gap: 5px;
+        }
+
+        /* 객실 인포 (Room Main Info) */
+        .room-maininfo {
+            text-align: center;
+            padding: 100px 20px;
+            background: #f9f7f6;
+        }
+
+        .room-maininfo h2 {
+            font-family: 'Aboreto', cursive;
+            font-size: 42px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            margin-bottom: 30px;
+        }
+
+        .room-maininfo .star {
+            font-size: 12px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .room-maininfo p {
+            font-family: var(--font-kor);
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 2;
+            color: #555;
+        }
+
+        /* 객실 상세 & 아코디언 (Room Sub Info) */
+        .room-subinfo {
+            background-color: #f9f9f9;
+            padding: 50px 20px 150px;
+        }
+
+        .room-sub-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+        }
+
+        .room-sub-left {
+            flex: 1;
+        }
+
+        .room-sub-left>i {
+            color: var(--point-color);
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .room-sub-left>h1 {
+            font-family: 'Aboreto', cursive;
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .room-sub-left>p {
+            font-family: var(--font-serif);
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        .accordion-header {
+            padding: 20px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header h3 {
+            font-family: var(--font-eng);
+            font-size: 16px;
+            font-weight: 400;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        .accordion-header .ico {
+            width: 15px;
+            height: 15px;
+            position: relative;
+        }
+
+        .accordion-header .ico::before,
+        .accordion-header .ico::after {
+            content: '';
+            position: absolute;
+            background: #666;
+            transition: 0.3s;
+        }
+
+        .accordion-header .ico::before {
+            top: 7px;
+            left: 0;
+            width: 15px;
+            height: 1px;
+        }
+
+        .accordion-header .ico::after {
+            top: 0;
+            left: 7px;
+            width: 1px;
+            height: 15px;
+        }
+
+        .accordion-item.active .accordion-header .ico::after {
+            transform: rotate(90deg);
+            opacity: 0;
+        }
+
+        .accordion-content {
+            padding-bottom: 30px;
+            display: none;
+        }
+
+        .accordion-content h5 {
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .accordion-content h5:first-child {
+            margin-top: 0;
+        }
+
+        .accordion-content h5 i {
+            color: var(--point-color);
+            font-size: 10px;
+            margin-right: 5px;
+        }
+
+        .accordion-content ul.dot-list {
+            margin-bottom: 15px;
+        }
+
+        .accordion-content ul.dot-list li {
+            font-family: var(--font-kor);
+            font-size: 14px;
+            color: #777;
+            line-height: 1.8;
+            font-weight: 300;
+            padding-left: 12px;
+            position: relative;
+        }
+
+        .accordion-content ul.dot-list li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--point-color);
+            font-weight: 700;
+        }
+
+        .reser-btn {
+            display: inline-block;
+            margin-top: 30px;
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--point-color);
+            border: 1px solid var(--point-color);
+            padding: 12px 30px;
+            transition: 0.3s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .reser-btn:hover {
+            background: var(--point-color);
+            color: #fff;
+        }
+
+        .room-sub-right {
+            flex: 1;
+        }
+
+        .room-sub-right .img-wrap {
+            width: 100%;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .room-sub-right .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 객실 갤러리 */
+        .room-gallery {
+            padding: 100px 0;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .room-gallery .tit-wrap {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .room-gallery .tit-wrap h3 {
+            font-family: var(--font-eng);
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .room-gallery .tit-wrap p {
+            font-family: var(--font-kor);
+            font-size: 14px;
+            font-weight: 300;
+            color: #777;
+        }
+
+        .gallerySwiper {
+            width: 100%;
+            padding-bottom: 40px;
+        }
+
+        .gallerySwiper .swiper-slide {
+            text-align: center;
+            transition: 0.3s;
+            opacity: 0.5;
+            transform: scale(0.9);
+        }
+
+        .gallerySwiper .swiper-slide-active,
+        .gallerySwiper .swiper-slide-next,
+        .gallerySwiper .swiper-slide-prev {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallerySwiper .swiper-slide .img-bg {
+            width: 100%;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+        }
+
+        .gallerySwiper .swiper-slide h5 {
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 400;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Stay Guide (다중 객실 자바스크립트 교체형) */
+        .stay-guide {
+            padding: 150px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .sg-title-main {
+            font-family: 'Aboreto', cursive;
+            font-size: 26px;
+            letter-spacing: 3px;
+            color: #444;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .sg-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .sg-item {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sg-item:hover {
+            opacity: 0.9;
+        }
+
+        .sg-item .img-box {
+            width: 100%;
+            aspect-ratio: 1 / 1.1;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .sg-item .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .sg-item:hover .img-box img {
+            transform: scale(1.03);
+        }
+
+        .sg-item-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0 5px;
+        }
+
+        .sg-item-eng {
+            font-family: var(--font-eng);
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .sg-item-kor {
+            font-family: var(--font-kor);
+            font-size: 12px;
+            color: #444;
+        }
+
+        /* 하단 예약 CTA */
+        .end-rev {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            clear: both;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .end-rev .bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .end-rev .txt {
+            position: relative;
+            width: 100%;
+            text-align: center;
+            color: #8b826e;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .end-rev .txt h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #2d2620;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .end-rev .txt p {
+            font-family: var(--font-eng);
+            font-size: 14px;
+            font-weight: 300;
+            margin: 15px 0 35px 0;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            color: #998c84;
+            text-transform: uppercase;
+        }
+
+        .end-rev .txt a {
+            font-family: var(--font-eng);
+            border: 1px solid #8b826e;
+            padding: 13px 45px;
+            border-radius: 40px;
+            color: #8b826e;
+            transition: 0.4s;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .end-rev .txt a:hover {
+            background: #8b826e;
+            color: #fff;
+            border-color: #8b826e;
+        }
+
+        /* =========================================
+           [공통 HTML 모듈 - Footer SNSBOOST Style] 
+        ========================================= */
+        .sns-footer {
+            padding: 60px 20px;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-left .company-name {
+            font-family: var(--font-eng);
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-left .company-info {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            line-height: 1.8;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .footer-left .company-info span {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            color: #555;
+            transition: 0.3s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--point-color);
+        }
+
+        .footer-right .copyright {
+            font-family: var(--font-eng);
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+        @media (max-width: 1024px) {
+            .room-sub-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+
+            .room-sub-left,
+            .room-sub-right {
+                width: 100%;
+            }
+
+            .stay-guide {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+                padding: 100px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .room-hero .slide-text1 h1 {
+                font-size: 42px;
+            }
+
+            .room-maininfo h2 {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .room-maininfo h2 .story-text {
+                font-size: 24px;
+                letter-spacing: 2px;
+            }
+
+            .room-maininfo h2 .room-text {
+                font-size: 38px;
+                letter-spacing: 2px;
+            }
+
+            .room-sub-left>h1 {
+                font-size: 26px;
+            }
+
+            .room-gallery {
+                padding: 70px 0;
+            }
+
+            .room-gallery .tit-wrap h3 {
+                font-size: 20px;
+            }
+
+            .stay-guide .txt-wrap h2 {
+                font-size: 32px;
+            }
+
+            .sg-title-main {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+
+            .sg-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .end-rev {
+                height: 300px;
+            }
+
+            .end-rev .txt h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="logo"><a href="index.html">TEMPLATE A</a></div>
+
+        <ul class="gnb" id="pcMenu">
+            <li>
+                <a href="prologue_exterior.html">PROLOGUE</a>
+                <ul class="sub-menu">
+                    <li><a href="prologue_exterior.html">외부풍경</a></li>
+                    <li><a href="prologue_location.html">오시는길</a></li>
+                    <li><a href="prologue_travel.html">주변 여행지</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="room_1.html">ROOM</a>
+                <ul class="sub-menu">
+                    <li><a href="room_1.html">ROOM 1</a></li>
+                    <li><a href="room_2.html">ROOM 2</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="special_pool.html">SPECIAL</a>
+                <ul class="sub-menu">
+                    <li><a href="special_pool.html">야외수영장</a></li>
+                    <li><a href="special_bbq.html">개별바베큐장</a></li>
+                    <li><a href="special_campfire.html">불멍</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reservation_guide.html">예약정보</a>
+                <ul class="sub-menu">
+                    <li><a href="reservation_guide.html">예약안내</a></li>
+                    <li><a href="https://ddnayo.com/" target="_blank">실시간 예약 (떠나요)</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="util">
+            <ul class="util-menu">
+                <li><a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i> 실시간예약</a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i> 인스타그램</a></li>
+                <li><a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i> 전화예약</a></li>
+            </ul>
+        </div>
+
+        <div class="mobile-nav-group">
+            <div class="mobile-quick-links">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="menu-btn" id="menuBtn">
+                <div class="lines"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mo-header">
+            <button class="mo-close" id="closeBtn">
+                <div class="mo-close-icon"></div>
+                <span>CLOSE</span>
+            </button>
+            <div class="mo-logo">TEMPLATE A</div>
+            <div class="mo-util">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i><span>예약</span></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i><span>인스타</span></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i><span>전화</span></a>
+            </div>
+        </div>
+
+        <div class="mo-body">
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='prologue_exterior.html'">PROLOGUE</h3>
+                <div class="mo-sub">
+                    <a href="prologue_exterior.html">외부풍경</a>
+                    <a href="prologue_location.html">오시는길</a>
+                    <a href="prologue_travel.html">주변여행지</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='room_1.html'">ROOM</h3>
+                <div class="mo-sub">
+                    <a href="room_1.html">ROOM 1</a>
+                    <a href="room_2.html">ROOM 2</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='special_pool.html'">SPECIAL</h3>
+                <div class="mo-sub">
+                    <a href="special_pool.html">야외수영장</a>
+                    <a href="special_bbq.html">개별바베큐장</a>
+                    <a href="special_campfire.html">불멍</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='reservation_guide.html'">예약정보</h3>
+                <div class="mo-sub">
+                    <a href="reservation_guide.html">예약안내</a>
+                    <a href="https://ddnayo.com/" target="_blank">실시간예약</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <!-- 객실 메인 슬라이드 -->
+        <div class="room-hero fade-up">
+            <div class="swiper-container heroSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img
+                            src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1920&q=80"
+                            alt="POOL Hero 1"></div>
+                    <div class="swiper-slide"><img
+                            src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1920&q=80"
+                            alt="POOL Hero 2"></div>
+                </div>
+            </div>
+            <div class="slide-text1">
+                <h1>OUTDOOR POOL</h1>
+                <p>INFINITY POOL <small>|</small> OCEAN VIEW</p>
+            </div>
+            <div class="swiper-button-prev hero-btn"></div>
+            <div class="swiper-button-next hero-btn"></div>
+            <!-- 히어로 슬라이드 페이지네이션 -->
+            <div class="hero-pagination"></div>
+        </div>
+
+        <!-- 야외수영장 소개 메인 인포 -->
+        <section class="room-maininfo">
+            <h2 class="fade-up"><span class="room-text">OUTDOOR POOL</span></h2>
+            <div class="star fade-up"><i class="fa-solid fa-asterisk"></i></div>
+            <p class="fade-up">
+                에메랄드빛 바다와 맞닿은 인피니티 풀에서 황홀한 휴식을.<br>
+                따사로운 햇살과 시원한 바람이 머무는 곳에서<br>
+                잊지 못할 추억을 만들어보세요.
+            </p>
+        </section>
+
+        <!-- 수영장 어메니티/정보 아코디언 -->
+        <div class="room-subinfo">
+            <div class="room-sub-container">
+                <div class="room-sub-left fade-up">
+                    <i class="fa-solid fa-water"></i>
+                    <h1>POOL INFORMATION</h1>
+                    <p>안전하고 쾌적한 이용을 위한 야외수영장 안내 사항입니다.</p>
+
+                    <div class="accordion-wrap">
+                        <div class="accordion-item active">
+                            <div class="accordion-header">
+                                <h3>야외수영장 이용 정보</h3>
+                                <div class="ico"></div>
+                            </div>
+                            <div class="accordion-content" style="display: block;">
+                                <ul class="dot-list">
+                                    <li>이용 시간 : 15:00 ~ 21:00 (오전 이용 불가)</li>
+                                    <li>수영장 크기 : 가로 10m x 세로 4m / 수심 1.2m</li>
+                                    <li>운영 기간 : 사계절 미온수 운영 (온도 30도 유지)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h3>이용 수칙</h3>
+                                <div class="ico"></div>
+                            </div>
+                            <div class="accordion-content">
+                                <ul class="dot-list">
+                                    <li>반드시 수영복(래쉬가드 포함)을 착용해 주시기 바랍니다.</li>
+                                    <li>유아 및 어린이는 반드시 보호자 동반 하에 이용 가능합니다. (구명조끼 필수)</li>
+                                    <li>다이빙은 절대 금지하며, 음주 후 입수를 제한합니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h3>제공 서비스</h3>
+                                <div class="ico"></div>
+                            </div>
+                            <div class="accordion-content">
+                                <ul class="dot-list">
+                                    <li>고급 카바나 및 선베드 무료 이용 (선착순)</li>
+                                    <li>비치 타월 인당 1매 제공 (관리실 문의)</li>
+                                    <li>유아용 튜브 무료 대여 가능</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-sub-right fade-up">
+                    <div class="img-wrap">
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1000&q=80"
+                            alt="POOL 전경">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Special Guide (자바스크립트 데이터 교체) -->
+        <div class="stay-guide">
+            <h2 class="sg-title-main fade-up">SPECIAL GUIDE</h2>
+            
+            <div class="sg-grid fade-up">
+                <a href="special_pool.html" class="sg-item">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="야외수영장">
+                    </div>
+                    <div class="sg-item-text">
+                        <span class="sg-item-eng">OUTDOOR POOL</span>
+                        <span class="sg-item-kor">야외수영장</span>
+                    </div>
+                </a>
+                
+                <a href="special_bbq.html" class="sg-item">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="개별바베큐장">
+                    </div>
+                    <div class="sg-item-text">
+                        <span class="sg-item-eng">PRIVATE BBQ</span>
+                        <span class="sg-item-kor">개별바베큐장</span>
+                    </div>
+                </a>
+
+                <a href="special_campfire.html" class="sg-item">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80" alt="불멍">
+                    </div>
+                    <div class="sg-item-text">
+                        <span class="sg-item-eng">CAMPFIRE</span>
+                        <span class="sg-item-kor">불멍</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 하단 예약 CTA 영역 -->
+        <div class="end-rev">
+            <div class="bg"></div>
+            <div class="txt fade-up">
+                <h2>단독 개별 수영장 & 대형 히노끼탕이 준비된<br>" 프리미엄 풀빌라, 코리아트래블 풀빌라 "</h2>
+                <p>I hope that today's day is as beautiful as a dream.</p>
+                <a href="reservation_guide.html">RESERVATION</a>
+            </div>
+        </div>
+    </main>
+    <footer class="sns-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p class="company-name">[사업자명]</p>
+                <p class="company-info">
+                    <span>주소 : [주소]</span>
+                    <span>사업자등록번호 : [사업자번호]</span><br>
+                    <span>통신판매업신고번호 : [통판신고번호]</span>
+                    <span>대표전화 : 010-0000-0000</span>
+                </p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+                <p class="copyright">&copy; [사업자명]. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        /* 공통 헤더 및 모바일 토글 액션 */
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        menuBtn.addEventListener('click', () => {
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        /* 인터랙션 스크롤 옵저버 */
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.05 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        /* 메인 히어로 배경 슬라이드쇼 */
+        var heroSwiper = new Swiper(".heroSwiper", {
+            loop: true,
+            effect: "fade",
+            speed: 1500,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            navigation: {
+                nextEl: '.swiper-button-next.hero-btn',
+                prevEl: '.swiper-button-prev.hero-btn',
+            },
+            pagination: {
+                el: '.hero-pagination',
+                type: 'fraction',
+                renderFraction: function (currentClass, totalClass) {
+                    return '<span class="' + currentClass + '"></span> / <span class="' + totalClass + '"></span>';
+                }
+            }
+        });
+
+        /* 아코디언 토글 스크립트 */
+        $('.accordion-header').on('click', function () {
+            var $item = $(this).parent('.accordion-item');
+            if ($item.hasClass('active')) {
+                $item.removeClass('active');
+                $item.find('.accordion-content').slideUp(300);
+            } else {
+                $('.accordion-item').removeClass('active');
+                $('.accordion-content').slideUp(300);
+                $item.addClass('active');
+                $item.find('.accordion-content').slideDown(300);
+            }
+        });
+
+        /* 객실 갤러리 슬라이드쇼 (가로 스크롤) */
+        var gallerySwiper = new Swiper(".gallerySwiper", {
+            slidesPerView: 1.5,
+            spaceBetween: 20,
+            centeredSlides: true,
+            loop: true,
+            loopedSlides: 5,
+            speed: 800,
+            autoplay: { delay: 3500, disableOnInteraction: false },
+            breakpoints: {
+                768: {
+                    slidesPerView: 3.5,
+                    spaceBetween: 30,
+                }
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

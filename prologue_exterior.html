@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>외부전경 - PREMIUM RESORT</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@200;300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        /* =========================================
+           [공통 CSS 모듈] 시작 (물리적 고정 구역)
+        ========================================= */
+        :root {
+            --point-color: #c9ab81;
+            --bg-dark: #111;
+            --bg-light: #fff;
+            --font-eng: 'Montserrat', sans-serif;
+            --font-kor: 'Noto Sans KR', sans-serif;
+            --font-serif: 'Noto Serif KR', serif;
+            --text-main: #333;
+            --text-muted: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-kor);
+            background: #f9f7f6;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-text-size-adjust: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 헤더 및 메뉴 --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 50px;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-family: var(--font-eng);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .gnb {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90px;
+            z-index: 10;
+        }
+
+        .gnb>li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .gnb>li>a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .util {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .util-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .util-menu>li>a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-family: var(--font-kor);
+            font-weight: 400;
+            color: #fff;
+            transition: 0.3s;
+            letter-spacing: -0.5px;
+        }
+
+        .util-menu>li>a i {
+            font-size: 18px;
+        }
+
+        @media (min-width: 769px) {
+            .header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 90px;
+                background: transparent;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .header.scrolled::before {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom-color: #eee;
+            }
+
+            .header:hover::before {
+                height: 320px;
+                background: #fff;
+                border-bottom-color: #eee;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            }
+
+            .header.scrolled .logo,
+            .header.scrolled .gnb>li>a,
+            .header.scrolled .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .logo,
+            .header:hover .gnb>li>a,
+            .header:hover .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .gnb>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .header:hover .util-menu>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .sub-menu {
+                position: absolute;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+                padding-top: 15px;
+                text-align: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+            }
+
+            .header:hover .sub-menu {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sub-menu li a {
+                display: block;
+                padding: 10px 15px;
+                font-size: 13px;
+                color: #666;
+                transition: 0.3s;
+                font-weight: 300;
+            }
+
+            .sub-menu li a:hover {
+                color: var(--point-color);
+                font-weight: 500;
+            }
+        }
+
+        /* --- 모바일 헤더 & 오버레이 메뉴 --- */
+        .mobile-nav-group {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: var(--font-eng);
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            height: 100%;
+        }
+
+        .menu-btn .lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-btn .lines span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            transition: 0.3s;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(25, 25, 25, 0.98);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mo-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 20px;
+            align-items: flex-start;
+        }
+
+        .mo-close {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mo-close-icon {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .mo-close-icon::before,
+        .mo-close-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #fff;
+        }
+
+        .mo-close-icon::before {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mo-close-icon::after {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .mo-close span {
+            font-size: 10px;
+            margin-top: 5px;
+            font-family: var(--font-eng);
+            letter-spacing: 1px;
+        }
+
+        .mo-logo {
+            font-family: var(--font-eng);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .mo-util {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mo-util a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            gap: 5px;
+            color: #fff;
+        }
+
+        .mo-util a i {
+            font-size: 20px;
+        }
+
+        .mo-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            margin-top: -30px;
+        }
+
+        .mo-nav-item {
+            text-align: center;
+            width: 100%;
+        }
+
+        .mo-nav-item h3 {
+            font-family: var(--font-eng);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .mo-sub {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mo-sub a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .mo-sub a:hover {
+            color: var(--point-color);
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+                height: 70px;
+                background: transparent;
+                align-items: center;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid transparent;
+            }
+
+            .header.scrolled {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .logo {
+                font-size: 18px;
+                color: #fff !important;
+                height: auto;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .logo {
+                color: #333 !important;
+            }
+
+            .gnb,
+            .util {
+                display: none;
+            }
+
+            .mobile-nav-group {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+            }
+
+            .mobile-quick-links {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .mobile-quick-links a {
+                color: #fff;
+                font-size: 18px;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            .header.scrolled .mobile-quick-links a {
+                color: #333;
+            }
+
+            .menu-btn {
+                display: flex;
+                color: #fff !important;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .menu-btn {
+                color: #333 !important;
+            }
+        }
+
+        /* --- SNSBOOST 스타일 푸터 --- */
+        .sns-footer {
+            padding: 60px 20px;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-left .company-name {
+            font-family: var(--font-eng);
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-left .company-info {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            line-height: 1.8;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .footer-left .company-info span {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            color: #555;
+            transition: 0.3s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--point-color);
+        }
+
+        .footer-right .copyright {
+            font-family: var(--font-eng);
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sns-footer {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .footer-left .company-info span {
+                display: block;
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+
+            .footer-left .company-info br {
+                display: none;
+            }
+
+            .footer-right {
+                text-align: left;
+                width: 100%;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+                gap: 15px;
+            }
+        }
+
+        /* =========================================
+           [공통 CSS 모듈] 끝
+        ========================================= */
+        /* =========================================
+           [외부전경 페이지 - Reference Exact Design] 
+        ========================================= */
+        .main-content {
+            width: 100%;
+        }
+
+        /* 1. Hero Split Layout */
+        .hero-split {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            margin-bottom: 80px;
+        }
+
+        .hero-split-text {
+            width: 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 8%;
+            background-color: #f9f7f6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-split-text span {
+            display: block;
+            font-family: var(--font-eng);
+            font-size: 12px;
+            color: var(--point-color);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .hero-split-text h2 {
+            font-family: 'Aboreto', cursive;
+            font-size: 42px;
+            font-weight: 200;
+            line-height: 1.2;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            margin-bottom: 25px;
+        }
+
+        .hero-split-text .line {
+            width: 15px;
+            height: 1px;
+            background-color: var(--point-color);
+            margin-bottom: 25px;
+        }
+
+        .hero-split-text p {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 2;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+
+        .hero-split-img {
+            width: 65%;
+            background-image: url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Header Overrides for Split Layout */
+        .header:not(.scrolled) .logo {
+            color: #333 !important;
+        }
+
+        .header:not(.scrolled) .menu-btn,
+        .header:not(.scrolled) .mobile-quick-links a {
+            color: #333 !important;
+        }
+
+        /* 2. Full Width Banner (JS Parallax) */
+        .exterior-banner {
+            width: 100%;
+            height: 35vh;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exterior-banner .parallax-bg {
+            position: absolute;
+            top: -25%; /* 여유 공간 확보 */
+            left: 0;
+            width: 100%;
+            height: 150%; /* 스크롤 이동에 대비해 높이를 더 줌 */
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        /* 3. Intro Title */
+        .exterior-intro {
+            text-align: center;
+            padding: 100px 20px;
+            background: #f9f7f6;
+        }
+
+        .exterior-intro h4 {
+            font-family: var(--font-eng);
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .exterior-intro h2 {
+            font-family: 'Aboreto', cursive;
+            font-size: 32px;
+            font-weight: 200;
+            letter-spacing: 6px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .exterior-intro .star {
+            font-size: 12px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .exterior-intro p {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 2;
+            color: var(--text-muted);
+        }
+
+        /* 4. 4-Column Grid Gallery */
+        .exterior-gallery {
+            max-width: 1600px;
+            margin: 0 auto 150px;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 3/4;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .gallery-item a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gallery-item div {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover div {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-split {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-split-text {
+                width: 100%;
+                padding: 120px 20px 60px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-split-img {
+                width: 100%;
+                height: 60vh;
+            }
+
+            .exterior-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .exterior-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .hero-split-text h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="logo"><a href="index.html">TEMPLATE A</a></div>
+
+        <ul class="gnb" id="pcMenu">
+            <li>
+                <a href="prologue_exterior.html">PROLOGUE</a>
+                <ul class="sub-menu">
+                    <li><a href="prologue_exterior.html">외부풍경</a></li>
+                    <li><a href="prologue_location.html">오시는길</a></li>
+                    <li><a href="prologue_travel.html">주변 여행지</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="room_1.html">ROOM</a>
+                <ul class="sub-menu">
+                    <li><a href="room_1.html">ROOM 1</a></li>
+                    <li><a href="room_2.html">ROOM 2</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="special_pool.html">SPECIAL</a>
+                <ul class="sub-menu">
+                    <li><a href="special_pool.html">야외수영장</a></li>
+                    <li><a href="special_bbq.html">개별바베큐장</a></li>
+                    <li><a href="special_campfire.html">불멍</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reservation_guide.html">예약정보</a>
+                <ul class="sub-menu">
+                    <li><a href="reservation_guide.html">예약안내</a></li>
+                    <li><a href="https://ddnayo.com/" target="_blank">실시간 예약 (떠나요)</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="util">
+            <ul class="util-menu">
+                <li><a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i> 실시간예약</a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i> 인스타그램</a></li>
+                <li><a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i> 전화예약</a></li>
+            </ul>
+        </div>
+
+        <div class="mobile-nav-group">
+            <div class="mobile-quick-links">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="menu-btn" id="menuBtn">
+                <div class="lines"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mo-header">
+            <button class="mo-close" id="closeBtn">
+                <div class="mo-close-icon"></div>
+                <span>CLOSE</span>
+            </button>
+            <div class="mo-logo">TEMPLATE A</div>
+            <div class="mo-util">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i><span>예약</span></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i><span>인스타</span></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i><span>전화</span></a>
+            </div>
+        </div>
+
+        <div class="mo-body">
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='prologue_exterior.html'">PROLOGUE</h3>
+                <div class="mo-sub">
+                    <a href="prologue_exterior.html">외부풍경</a>
+                    <a href="prologue_location.html">오시는길</a>
+                    <a href="prologue_travel.html">주변여행지</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='room_1.html'">ROOM</h3>
+                <div class="mo-sub">
+                    <a href="room_1.html">ROOM 1</a>
+                    <a href="room_2.html">ROOM 2</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='special_pool.html'">SPECIAL</h3>
+                <div class="mo-sub">
+                    <a href="special_pool.html">야외수영장</a>
+                    <a href="special_bbq.html">개별바베큐장</a>
+                    <a href="special_campfire.html">불멍</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='reservation_guide.html'">예약정보</h3>
+                <div class="mo-sub">
+                    <a href="reservation_guide.html">예약안내</a>
+                    <a href="https://ddnayo.com/" target="_blank">실시간예약</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main class="main-content">
+        <!-- 1. Top Split Hero -->
+        <section class="hero-split">
+            <div class="hero-split-text fade-up">
+                <span>PREMIUM SPACE</span>
+                <h2>PREMIUM<br>POOLVILLA</h2>
+                <div class="line"></div>
+                <p>가장 프라이빗한 공간에서<br>즐기는 완벽한 휴식과 추억을 만나보세요.</p>
+                <br>
+                <p>모든 순간이 특별한 기억으로 남는<br>아름다운 공간, 코리아트래블 풀빌라입니다.</p>
+            </div>
+            <div class="hero-split-img fade-up"
+                style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');">
+            </div>
+        </section>
+
+        <!-- 2. Full Width Banner -->
+        <section class="exterior-banner fade-up">
+            <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1920&q=80');"></div>
+        </section>
+
+        <!-- 3. Intro Title -->
+        <section class="exterior-intro">
+            <h4 class="fade-up">PREMIUM STAY</h4>
+            <h2 class="fade-up">EXTERIOR</h2>
+            <div class="star fade-up"><i class="fa-solid fa-asterisk"></i></div>
+            <p class="fade-up">자연과 어우러진 프라이빗한 공간<br>머무르는 모든 순간이 특별해지는<br>완벽한 휴식을 경험해보세요.</p>
+        </section>
+
+        <!-- 4. 4-Column Grid Gallery -->
+        <section class="exterior-gallery popup-gallery" id="box-container">
+            <!-- Row 1 -->
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <!-- Row 2 -->
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <!-- Row 3 -->
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <!-- Row 4 -->
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <!-- Row 5 -->
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1583847268964-b28ce8f300c4?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1583847268964-b28ce8f300c4?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+            <div class="gallery-item fade-up"><a
+                    href="https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=1600&q=80"
+                    class="swipebox">
+                    <div
+                        style="background-image: url('https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                </a></div>
+        </section>
+    </main>
+
+    <footer class="sns-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p class="company-name">[사업자명]</p>
+                <p class="company-info">
+                    <span>주소 : [주소]</span>
+                    <span>사업자등록번호 : [사업자번호]</span><br>
+                    <span>통신판매업신고번호 : [통판신고번호]</span>
+                    <span>대표전화 : 010-0000-0000</span>
+                </p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+                <p class="copyright">&copy; [사업자명]. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        /* [공통 JS 모듈] */
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        menuBtn.addEventListener('click', () => {
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.05 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        /* [Exterior 전용 스크립트] */
+        $(document).ready(function () {
+            // Swiper 초기화
+            var extSwiper = new Swiper('.extSwiper', {
+                loop: true,
+                speed: 1000,
+                effect: 'fade',
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.swiper-btn-next',
+                    prevEl: '.swiper-btn-prev',
+                },
+            });
+
+            // Magnific Popup 갤러리
+            $('.popup-gallery').magnificPopup({
+                delegate: 'a',
+                type: 'image',
+                gallery: {
+                    enabled: true,
+                    navigateByImgClick: true,
+                    preload: [0, 1]
+                },
+                mainClass: 'mfp-fade',
+                removalDelay: 300,
+                image: {
+                    tError: '<a href="%url%">The image #%curr%</a> could not be loaded.'
+                }
+            });
+
+            // Parallax Scroll Effect
+            $(window).on('scroll', function() {
+                var scrolled = $(window).scrollTop();
+                $('.exterior-banner').each(function() {
+                    var offset = $(this).offset().top;
+                    var windowHeight = $(window).height();
+                    
+                    // 화면에 보일 때만 계산
+                    if (scrolled + windowHeight > offset) {
+                        var yPos = (scrolled - offset) * 0.3; // 스크롤 속도 조절 (0.3)
+                        $(this).find('.parallax-bg').css('transform', 'translate3d(0, ' + yPos + 'px, 0)');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

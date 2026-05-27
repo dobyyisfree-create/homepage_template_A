@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주변여행지 - PREMIUM POOLVILLA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@200;300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           [공통 CSS 모듈] 시작 (물리적 고정 구역)
+        ========================================= */
+        :root {
+            --point-color: #c9ab81;
+            --bg-dark: #111;
+            --bg-light: #fff;
+            --font-eng: 'Montserrat', sans-serif;
+            --font-kor: 'Noto Sans KR', sans-serif;
+            --font-serif: 'Noto Serif KR', serif;
+            --text-main: #333;
+            --text-muted: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-kor);
+            background: #f9f7f6;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-text-size-adjust: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 헤더 및 메뉴 --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 50px;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-family: var(--font-eng);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .gnb {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90px;
+            z-index: 10;
+        }
+
+        .gnb>li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .gnb>li>a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .util {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .util-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .util-menu>li>a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-family: var(--font-kor);
+            font-weight: 400;
+            color: #fff;
+            transition: 0.3s;
+            letter-spacing: -0.5px;
+        }
+
+        .util-menu>li>a i {
+            font-size: 18px;
+        }
+
+        @media (min-width: 769px) {
+            .header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 90px;
+                background: transparent;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .header.scrolled::before {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom-color: #eee;
+            }
+
+            .header:hover::before {
+                height: 320px;
+                background: #fff;
+                border-bottom-color: #eee;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            }
+
+            .header.scrolled .logo,
+            .header.scrolled .gnb>li>a,
+            .header.scrolled .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .logo,
+            .header:hover .gnb>li>a,
+            .header:hover .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .gnb>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .header:hover .util-menu>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .sub-menu {
+                position: absolute;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+                padding-top: 15px;
+                text-align: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+            }
+
+            .header:hover .sub-menu {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sub-menu li a {
+                display: block;
+                padding: 10px 15px;
+                font-size: 13px;
+                color: #666;
+                transition: 0.3s;
+                font-weight: 300;
+            }
+
+            .sub-menu li a:hover {
+                color: var(--point-color);
+                font-weight: 500;
+            }
+        }
+
+        /* --- 모바일 헤더 & 오버레이 메뉴 --- */
+        .mobile-nav-group {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: var(--font-eng);
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            height: 100%;
+        }
+
+        .menu-btn .lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-btn .lines span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            transition: 0.3s;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(25, 25, 25, 0.98);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mo-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 20px;
+            align-items: flex-start;
+        }
+
+        .mo-close {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mo-close-icon {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .mo-close-icon::before,
+        .mo-close-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #fff;
+        }
+
+        .mo-close-icon::before {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mo-close-icon::after {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .mo-close span {
+            font-size: 10px;
+            margin-top: 5px;
+            font-family: var(--font-eng);
+            letter-spacing: 1px;
+        }
+
+        .mo-logo {
+            font-family: var(--font-eng);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .mo-util {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mo-util a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            gap: 5px;
+            color: #fff;
+        }
+
+        .mo-util a i {
+            font-size: 20px;
+        }
+
+        .mo-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            margin-top: -30px;
+        }
+
+        .mo-nav-item {
+            text-align: center;
+            width: 100%;
+        }
+
+        .mo-nav-item h3 {
+            font-family: var(--font-eng);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .mo-sub {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mo-sub a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .mo-sub a:hover {
+            color: var(--point-color);
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+                height: 70px;
+                background: transparent;
+                align-items: center;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid transparent;
+            }
+
+            .header.scrolled {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .logo {
+                font-size: 18px;
+                color: #fff !important;
+                height: auto;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .logo {
+                color: #333 !important;
+            }
+
+            .gnb,
+            .util {
+                display: none;
+            }
+
+            .mobile-nav-group {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+            }
+
+            .mobile-quick-links {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .mobile-quick-links a {
+                color: #fff;
+                font-size: 18px;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            .header.scrolled .mobile-quick-links a {
+                color: #333;
+            }
+
+            .menu-btn {
+                display: flex;
+                color: #fff !important;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .menu-btn {
+                color: #333 !important;
+            }
+        }
+
+        /* --- SNSBOOST 스타일 푸터 --- */
+        .sns-footer {
+            padding: 60px 20px;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-left .company-name {
+            font-family: var(--font-eng);
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-left .company-info {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            line-height: 1.8;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .footer-left .company-info span {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            color: #555;
+            transition: 0.3s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--point-color);
+        }
+
+        .footer-right .copyright {
+            font-family: var(--font-eng);
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sns-footer {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .footer-left .company-info span {
+                display: block;
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+
+            .footer-left .company-info br {
+                display: none;
+            }
+
+            .footer-right {
+                text-align: left;
+                width: 100%;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+                gap: 15px;
+            }
+        }
+
+        /* =========================================
+           [공통 CSS 모듈] 끝
+        ========================================= */
+
+        /* =========================================
+           4. 주변 여행지 - Sub Visual (공통)
+        ========================================= */
+        .sub-visual {
+            width: 100vw; height: 45vh; min-height: 350px;
+            background-image: url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .sub-visual::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .visual-title { position: relative; z-index: 1; text-align: center; color: #fff; }
+        .visual-title h2 { font-family: 'Aboreto', cursive; font-size: 50px; font-weight: 300; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase;}
+        .visual-title p { font-size: 15px; font-weight: 300; letter-spacing: 2px; color: rgba(255,255,255,0.8); }
+
+        /* =========================================
+           5. 주변 여행지 - Main Content (좌우 2단 레이아웃)
+        ========================================= */
+        .travel-area { padding: 120px 20px; background-color: #fafafa; }
+        .travel-container { max-width: 1300px; margin: 0 auto; display: flex; gap: 80px; align-items: flex-start; }
+        
+        /* 좌측 타이틀 영역 */
+        .trv-left { width: 300px; flex-shrink: 0; padding-top: 10px; position: sticky; top: 120px; }
+        .trv-left span { display: block; font-family: var(--font-eng); font-size: 12px; color: var(--point-color); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-weight: 400; }
+        .trv-left h2 { font-family: 'Aboreto', cursive; font-size: 42px; font-weight: 200; letter-spacing: 3px; margin-bottom: 25px; color: var(--text-main); text-transform: uppercase; line-height: 1.2; }
+        .trv-left .line { width: 15px; height: 1px; background-color: var(--text-main); margin-bottom: 25px; }
+        .trv-left p { font-family: var(--font-kor); font-size: 13px; font-weight: 300; line-height: 2; color: var(--text-muted); word-break: keep-all; }
+
+        /* 우측 여행지 리스트 영역 */
+        .trv-right { flex-grow: 1; width: 100%; border-top: 2px solid var(--point-color); padding-top: 40px; }
+        
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 우측 영역 내 2열 배치 */
+            gap: 60px 40px;
+        }
+
+        .tour-card { display: flex; flex-direction: column; }
+        
+        .tour-img { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #eee; margin-bottom: 25px; border-radius: 2px;}
+        .tour-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .tour-card:hover .tour-img img { transform: scale(1.05); }
+
+        /* 텍스트 영역 (가운데 정렬 후 본문만 좌측/양쪽 정렬) */
+        .tour-txt { text-align: center; }
+        .tour-txt .tag { display: block; font-size: 14px; color: var(--point-color); font-weight: 500; margin-bottom: 8px; letter-spacing: 1px; }
+        .tour-txt h4 { font-family: var(--font-eng); font-size: 16px; font-weight: 400; margin-bottom: 20px; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
+        .tour-txt p { font-size: 14px; color: var(--text-muted); line-height: 1.8; font-weight: 300; text-align: justify; word-break: keep-all; }
+
+        /* =======================================================
+           6. 여행지 본문 모바일 반응형
+        ======================================================= */
+        @media (max-width: 1024px) {
+            .travel-container { gap: 40px; }
+            .trv-left { width: 220px; }
+            .trv-left h2 { font-size: 28px; }
+        }
+
+        @media (max-width: 768px) {
+            .sub-visual { height: 35vh; min-height: 280px; }
+            .visual-title h2 { font-size: 32px; letter-spacing: 4px; }
+            .visual-title p { font-size: 13px; }
+
+            .travel-area { padding: 80px 20px; }
+            .travel-container { flex-direction: column; gap: 40px; }
+            .trv-left { width: 100%; text-align: center; position: relative; top: 0; padding-top: 0; display: flex; flex-direction: column; align-items: center; }
+            
+            .trv-right { padding-top: 30px; }
+            .tour-grid { grid-template-columns: 1fr; gap: 50px; } /* 모바일에서는 1열 */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="logo"><a href="index.html">TEMPLATE A</a></div>
+
+        <ul class="gnb" id="pcMenu">
+            <li>
+                <a href="prologue_exterior.html">PROLOGUE</a>
+                <ul class="sub-menu">
+                    <li><a href="prologue_exterior.html">외부풍경</a></li>
+                    <li><a href="prologue_location.html">오시는길</a></li>
+                    <li><a href="prologue_travel.html">주변 여행지</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="room_1.html">ROOM</a>
+                <ul class="sub-menu">
+                    <li><a href="room_1.html">ROOM 1</a></li>
+                    <li><a href="room_2.html">ROOM 2</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="special_pool.html">SPECIAL</a>
+                <ul class="sub-menu">
+                    <li><a href="special_pool.html">야외수영장</a></li>
+                    <li><a href="special_bbq.html">개별바베큐장</a></li>
+                    <li><a href="special_campfire.html">불멍</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reservation_guide.html">예약정보</a>
+                <ul class="sub-menu">
+                    <li><a href="reservation_guide.html">예약안내</a></li>
+                    <li><a href="https://ddnayo.com/" target="_blank">실시간 예약 (떠나요)</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="util">
+            <ul class="util-menu">
+                <li><a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i> 실시간예약</a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i> 인스타그램</a></li>
+                <li><a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i> 전화예약</a></li>
+            </ul>
+        </div>
+
+        <div class="mobile-nav-group">
+            <div class="mobile-quick-links">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="menu-btn" id="menuBtn">
+                <div class="lines"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mo-header">
+            <button class="mo-close" id="closeBtn">
+                <div class="mo-close-icon"></div>
+                <span>CLOSE</span>
+            </button>
+            <div class="mo-logo">TEMPLATE A</div>
+            <div class="mo-util">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i><span>예약</span></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i><span>인스타</span></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i><span>전화</span></a>
+            </div>
+        </div>
+
+        <div class="mo-body">
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='prologue_exterior.html'">PROLOGUE</h3>
+                <div class="mo-sub">
+                    <a href="prologue_exterior.html">외부풍경</a>
+                    <a href="prologue_location.html">오시는길</a>
+                    <a href="prologue_travel.html">주변여행지</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='room_1.html'">ROOM</h3>
+                <div class="mo-sub">
+                    <a href="room_1.html">ROOM 1</a>
+                    <a href="room_2.html">ROOM 2</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='special_pool.html'">SPECIAL</h3>
+                <div class="mo-sub">
+                    <a href="special_pool.html">야외수영장</a>
+                    <a href="special_bbq.html">개별바베큐장</a>
+                    <a href="special_campfire.html">불멍</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='reservation_guide.html'">예약정보</h3>
+                <div class="mo-sub">
+                    <a href="reservation_guide.html">예약안내</a>
+                    <a href="https://ddnayo.com/" target="_blank">실시간예약</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <main class="main-content">
+        
+        <section class="sub-visual">
+            <div class="visual-title fade-up">
+                <h2>Travel Guide</h2>
+                <p>자연과 함께하는 특별한 여정</p>
+            </div>
+        </section>
+
+        <section class="travel-area">
+            <div class="travel-container fade-up">
+                
+                <div class="trv-left">
+                    <span>SPECIAL SPOT</span>
+                    <h2>Travel</h2>
+                    <div class="line"></div>
+                    <p>
+                        주변의 아름다운 명소들과 함께<br>
+                        잊지 못할 추억을 만들어보세요.<br>
+                        일상에서 벗어난 특별한 경험이<br>
+                        여러분을 기다리고 있습니다.
+                    </p>
+                </div>
+
+                <div class="trv-right">
+                    <div class="tour-grid">
+                        
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="십리포해수욕장">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#십리포해수욕장</span>
+                                <h4>SIPRIPO BEACH</h4>
+                                <p>인천광역시 옹진군 영흥면 내리에 있는 해수욕장으로, 인천광역시에서 서남쪽으로 약 32㎞ 떨어진 곳에 있습니다. 전국 유일의 해변 괴수목 지역으로서 옹진군에서는 이를 적극 보호하고 있으며 약 4㎞의 왕모래와 자갈이 섞인 해변, 1㎞의 고운 모래밭은 주변 경관과 어우러져 아름다운 풍경을 만들어냅니다.</p>
+                            </div>
+                        </article>
+
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80" alt="영흥수산물 직판장">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#영흥수산물 직판장</span>
+                                <h4>MARINE MARKET</h4>
+                                <p>영흥대교 바로 밑으로 영흥 수협 수산물 직판장이 위치하고 있습니다. 싱싱하고 다양한 물고기들을 볼 수도, 횟거리를 먹을 수도 있습니다. 살아있는 물고기를 바로 잡아서 회를 떠주기 때문에 싱싱한 모둠회를 바로 먹을 수 있는 영흥도의 명물인 곳 입니다.</p>
+                            </div>
+                        </article>
+
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1518998053401-b58607a51c4a?auto=format&fit=crop&w=800&q=80" alt="유리섬박물관">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#유리섬박물관</span>
+                                <h4>GLASS ISLAND</h4>
+                                <p>Glass Art를 소개하고 유리예술문화 공유를 목적으로 유리공예품의 전시와 체험의 테마 여행지입니다. 자연을 유리로 재현한 테마전시관과 현대 유리 작가들의 기획전시전이 열리고 있으며, 하루 3차례 유리조형 작가들의 유리공예품 제작 시연을 관람할 수 있습니다.</p>
+                            </div>
+                        </article>
+
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="바다향기 테마파크">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#바다향기 테마파크</span>
+                                <h4>THEME PARK</h4>
+                                <p>가족이나 연인과 함께 산책을 즐길 수 있는 4.3km의 산책로와 관찰데크가 만들어져 있는 바다향이 풍기는 테마공원입니다. 중앙광장 등 3곳에 조성된 화훼단지는 코스모스, 해바라기가 만발한데다 랜드마크격인 대형 풍차와 작은 풍차가 배치되어 있어 볼거리가 가득합니다.</p>
+                            </div>
+                        </article>
+
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?auto=format&fit=crop&w=800&q=80" alt="구봉도 낙조전망대">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#구봉도 낙조전망대</span>
+                                <h4>GUBONGDO ISLAND</h4>
+                                <p>구봉도(九峰島)는 아름다운 봉우리가 아홉개로 되어 있다고 붙여진 이름입니다. 구봉도의 유명한 낙조전망대는 동그란 띠와 비스듬한 사선으로 일몰과 노을빛을 형상화한 조형물 사이로 석양이 들어오는 순간을 찍기 위해 많은 사람들이 방문하는 추억의 명소입니다.</p>
+                            </div>
+                        </article>
+
+                        <article class="tour-card fade-up">
+                            <div class="tour-img">
+                                <img src="https://images.unsplash.com/photo-1495562569060-2eec283d3391?auto=format&fit=crop&w=800&q=80" alt="시화나래 조력공원">
+                            </div>
+                            <div class="tour-txt">
+                                <span class="tag">#시화나래 조력공원</span>
+                                <h4>SIHWA PARK</h4>
+                                <p>시화나래조력공원은 75m 달전망대가 인상적인 대부도 바닷물을 이용하여 만든 조력발전 공원입니다. 조력 발전의 원리 등을 이해할 수 있도록 체험형 전시물이 설치되어 있으며 360도 파노라마 투명 유리바닥에서는 아찔한 전망을 감상할 수 있습니다.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <footer class="sns-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p class="company-name">[사업자명]</p>
+                <p class="company-info">
+                    <span>주소 : [주소]</span>
+                    <span>사업자등록번호 : [사업자번호]</span><br>
+                    <span>통신판매업신고번호 : [통판신고번호]</span>
+                    <span>대표전화 : 010-0000-0000</span>
+                </p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+                <p class="copyright">&copy; [사업자명]. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 헤더 스크롤 색상 변경
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 모바일 풀스크린 오버레이 메뉴 토글 로직
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = ''; 
+        });
+
+        // 본문 스크롤 애니메이션
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프리미엄 풀빌라 템플릿</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@200;300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        /* =========================================
+           [공통 CSS 모듈] 시작 (물리적 고정 구역)
+        ========================================= */
+        :root {
+            --point-color: #c9ab81;
+            --bg-dark: #111;
+            --bg-light: #fff;
+            --font-eng: 'Montserrat', sans-serif;
+            --font-kor: 'Noto Sans KR', sans-serif;
+            --font-serif: 'Noto Serif KR', serif;
+            --text-main: #333;
+            --text-muted: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-kor);
+            background: #f9f7f6;
+            color: #666;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 50px;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-family: var(--font-eng);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .gnb {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90px;
+            z-index: 10;
+        }
+
+        .gnb>li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .gnb>li>a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .util {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .util-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .util-menu>li>a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-family: var(--font-kor);
+            font-weight: 400;
+            color: #fff;
+            transition: 0.3s;
+            letter-spacing: -0.5px;
+        }
+
+        .util-menu>li>a i {
+            font-size: 18px;
+        }
+
+        @media (min-width: 769px) {
+            .header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 90px;
+                background: transparent;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .header.scrolled::before {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom-color: #eee;
+            }
+
+            .header:hover::before {
+                height: 320px;
+                background: #fff;
+                border-bottom-color: #eee;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            }
+
+            .header.scrolled .logo,
+            .header.scrolled .gnb>li>a,
+            .header.scrolled .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .logo,
+            .header:hover .gnb>li>a,
+            .header:hover .util-menu>li>a {
+                color: #333;
+            }
+
+            .header:hover .gnb>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .header:hover .util-menu>li>a:hover {
+                color: var(--point-color);
+            }
+
+            .sub-menu {
+                position: absolute;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+                padding-top: 15px;
+                text-align: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+            }
+
+            .header:hover .sub-menu {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sub-menu li a {
+                display: block;
+                padding: 10px 15px;
+                font-size: 13px;
+                color: #666;
+                transition: 0.3s;
+                font-weight: 300;
+            }
+
+            .sub-menu li a:hover {
+                color: var(--point-color);
+                font-weight: 500;
+            }
+        }
+
+        /* 수정사항 1 & 2: 모바일 헤더 투명화 및 퀵메뉴 네비게이션 그룹 추가 */
+        .mobile-nav-group {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: var(--font-eng);
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            height: 100%;
+        }
+
+        .menu-btn .lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-btn .lines span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            transition: 0.3s;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(25, 25, 25, 0.98);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mo-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 20px;
+            align-items: flex-start;
+        }
+
+        .mo-close {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mo-close-icon {
+            width: 30px;
+            height: 30px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .mo-close-icon::before,
+        .mo-close-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #fff;
+        }
+
+        .mo-close-icon::before {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mo-close-icon::after {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .mo-close span {
+            font-size: 10px;
+            margin-top: 5px;
+            font-family: var(--font-eng);
+            letter-spacing: 1px;
+        }
+
+        .mo-logo {
+            font-family: var(--font-eng);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .mo-util {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mo-util a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            gap: 5px;
+            color: #fff;
+        }
+
+        .mo-util a i {
+            font-size: 20px;
+        }
+
+        .mo-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            margin-top: -30px;
+        }
+
+        .mo-nav-item {
+            text-align: center;
+        }
+
+        .mo-nav-item h3 {
+            font-family: var(--font-eng);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .mo-sub {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mo-sub a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #bbb;
+            transition: 0.3s;
+        }
+
+        .mo-sub a:hover {
+            color: var(--point-color);
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 30px;
+            }
+        }
+
+        /* 모바일 헤더 전면 개편 (투명도 유지 및 퀵메뉴 노출) */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+                height: 70px;
+                background: transparent;
+                align-items: center;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid transparent;
+            }
+
+            .header.scrolled {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .logo {
+                font-size: 18px;
+                color: #fff !important;
+                height: auto;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .logo {
+                color: #333 !important;
+            }
+
+            .gnb,
+            .util {
+                display: none;
+            }
+
+            .mobile-nav-group {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+            }
+
+            .mobile-quick-links {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .mobile-quick-links a {
+                color: #fff;
+                font-size: 18px;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            .header.scrolled .mobile-quick-links a {
+                color: #333;
+            }
+
+            .menu-btn {
+                display: flex;
+                color: #fff !important;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .menu-btn {
+                color: #333 !important;
+            }
+        }
+
+        /* =========================================
+           [공통 CSS 모듈] 끝
+        ========================================= */
+
+        /* =========================================
+           [메인페이지 본문 레이아웃 - 이전 버전 완벽 동결 유지]
+        ========================================= */
+
+        .full-img .con1 {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .heroSwiper {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .heroSwiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+        }
+
+        .full-img .con1 .slide-box {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .full-img .con1 .slide-box>* {
+            pointer-events: auto;
+        }
+
+        .full-img .con1 .main-tit {
+            text-align: center;
+            color: white;
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 15;
+        }
+
+        .full-img .con1 .main-tit h3 {
+            font-size: 16px;
+            font-weight: 300;
+            margin-bottom: 0;
+            font-family: var(--font-eng);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .full-img .con1 .main-tit h3:before {
+            content: '';
+            display: inline-block;
+            height: 1px;
+            width: 140px;
+            margin: 0 20px 5px 0;
+            background: #fff;
+            opacity: 0.6;
+            vertical-align: middle;
+        }
+
+        .full-img .con1 .main-tit h3:after {
+            content: '';
+            display: inline-block;
+            height: 1px;
+            width: 140px;
+            margin: 0 0 5px 20px;
+            background: #fff;
+            opacity: 0.6;
+            vertical-align: middle;
+        }
+
+        .full-img .con1 .main-tit h2 {
+            font-size: 52px;
+            font-weight: 100;
+            font-family: 'Aboreto', cursive;
+            margin-bottom: 0;
+            letter-spacing: 8px;
+            margin-top: 15px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .full-img .con1 .scroll-down {
+            width: 263px;
+            line-height: 90px;
+            position: absolute;
+            bottom: 140px;
+            left: 110px;
+            transform: rotate(-90deg);
+            transform-origin: left bottom;
+            cursor: pointer;
+            font-family: var(--font-eng);
+            z-index: 20;
+        }
+
+        .full-img .con1 .scroll-down .arrow {
+            float: left;
+            width: 35px;
+            height: 1px;
+            display: block;
+            background-color: #ffffff;
+            margin-top: 44px;
+            margin-right: 15px;
+            margin-left: 10px;
+            position: relative;
+        }
+
+        .full-img .con1 .scroll-down .arrow::after {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 1px;
+            background-color: #ffffff;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: top left;
+        }
+
+        .full-img .con1 .scroll-down .arrow::before {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 1px;
+            background-color: #ffffff;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotate(-45deg);
+            transform-origin: bottom left;
+        }
+
+        .full-img .con1 .scroll-down h4 {
+            font-weight: 300;
+            font-size: 11px;
+            float: left;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        .con2 .intro-section {
+            padding-bottom: 5%;
+            padding-top: 180px;
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pro-top-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 40px;
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            color: #a58b6c;
+            text-transform: uppercase;
+        }
+
+        .pro-top-line .line-decor {
+            flex-grow: 1;
+            height: 1px;
+            background-color: rgba(203, 183, 168, 0.35);
+        }
+
+        .pro-main-head {
+            font-family: 'Aboreto', cursive;
+            font-size: 64px;
+            font-weight: 100;
+            color: #8d806f;
+            letter-spacing: 8px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .pro-sub-head {
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 300;
+            color: #a58b6c;
+            letter-spacing: 4.8px;
+            word-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0;
+            display: inline-block;
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+        }
+
+        .con2 .intro-section .intro-tit .middle-divider {
+            display: block;
+            width: 1px;
+            height: 60px;
+            background-color: rgba(203, 183, 168, 0.5);
+            margin: 70px auto 65px;
+        }
+
+        .pro-korean-desc {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 2.4;
+            color: #555;
+            letter-spacing: 0.5px;
+            word-break: keep-all;
+        }
+
+        .con2 .intro-section .intro-txt {
+            position: relative;
+            padding: 0 20px;
+            margin-top: 90px;
+        }
+
+        .con2 .intro-section .intro-txt .vid-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            border: 1px solid #bbb1a5;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .con2 .intro-section .intro-txt .vid-wrap .iframe-box {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .con2 .intro-section .intro-txt .vid-wrap iframe {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            object-fit: cover;
+        }
+
+        .main-roompre {
+            margin: 180px auto 180px;
+            max-width: 1300px;
+            padding: 0 20px;
+            clear: both;
+        }
+
+        .main-roompre::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .main-roompre .tit-wrap {
+            width: 40.7%;
+            float: left;
+            padding-right: 40px;
+            text-align: left;
+        }
+
+        .main-roompre .tit-wrap .tit h2 {
+            font-size: 52px;
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin: 50px auto 35px;
+            font-family: 'Aboreto', cursive;
+            color: #857663;
+            text-transform: uppercase;
+        }
+
+        .main-roompre .tit-wrap .tit h2 span.small-txt {
+            font-size: 58px;
+            font-weight: 300;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .main-roompre .tit-wrap p {
+            font-size: 15px;
+            line-height: 2.0;
+            font-family: var(--font-kor);
+            color: #978c81;
+            font-weight: 400;
+        }
+
+        .main-roompre .tit-wrap .control-btn {
+            margin-top: 80px;
+        }
+
+        .main-roompre .tit-wrap .control-btn li {
+            display: inline-block;
+            margin-right: 25px;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        .main-roompre .tit-wrap .control-btn li a {
+            font-family: var(--font-eng);
+            font-size: 13px;
+            font-weight: 400;
+            color: #816131;
+            display: block;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .main-roompre .tit-wrap .control-btn li a.active {
+            font-weight: 700;
+            color: var(--point-color);
+            border-bottom: 2px solid var(--point-color);
+        }
+
+        .main-roompre .slide-main-frame {
+            width: 59.3%;
+            float: left;
+            position: relative;
+        }
+
+        .main-roompre .slide-main-frame .room-preview-slide {
+            width: 100%;
+            overflow: hidden;
+            box-shadow: #fbf6f2 15px 15px 0px 5px;
+            border-radius: 0;
+        }
+
+        .main-roompre .slide-main-frame .room-preview-slide .swiper-slide {
+            aspect-ratio: 1.5;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .main-roompre .slide-main-frame .room-preview-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .swiper-button-next.room-btn,
+        .swiper-button-prev.room-btn {
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+
+        .swiper-button-next.room-btn:after,
+        .swiper-button-prev.room-btn:after {
+            font-size: 20px;
+        }
+
+        .swiper-button-next.hero-btn,
+        .swiper-button-prev.hero-btn {
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+            z-index: 99;
+            pointer-events: auto;
+        }
+
+        .swiper-button-next.hero-btn:hover,
+        .swiper-button-prev.hero-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .swiper-button-next.hero-btn:after,
+        .swiper-button-prev.hero-btn:after {
+            font-size: 20px;
+        }
+
+        .main-spre {
+            margin: 150px auto 120px;
+            max-width: 1300px;
+            position: relative;
+            padding: 0 20px;
+            clear: both;
+        }
+
+        .main-spre::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .main-spre .tit-wrap {
+            width: 40.7%;
+            float: left;
+            padding-right: 40px;
+            text-align: left;
+            position: relative;
+            top: auto;
+            left: auto;
+            padding-left: 0;
+            margin-top: 0;
+            z-index: 5;
+        }
+
+        .main-spre .tit-wrap .tit h2 {
+            font-size: 52px;
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin: 50px auto 35px;
+            font-family: 'Aboreto', cursive;
+            color: #857663;
+            text-transform: uppercase;
+            border: none;
+            padding-bottom: 0;
+        }
+
+        .main-spre .tit-wrap .tit h2 span.small-txt {
+            font-size: 58px;
+            font-weight: 300;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .main-spre .tit-wrap p {
+            font-size: 15px;
+            line-height: 2.0;
+            font-family: var(--font-kor);
+            color: #978c81;
+            font-weight: 400;
+        }
+
+        .main-spre .main-spinfo {
+            float: right;
+            width: 59.3%;
+            padding-left: 60px;
+            position: relative;
+        }
+
+        .main-spre .main-spinfo::before {
+            display: block;
+            content: "";
+            width: 1px;
+            height: calc(100% - 70px);
+            background-color: #d0d0d2;
+            position: absolute;
+            top: 45px;
+            left: 0;
+        }
+
+        .main-spre .main-spinfo .info-wrap {
+            margin-bottom: 90px;
+            text-align: left;
+        }
+
+        .main-spre .main-spinfo .info-wrap:last-child {
+            margin-bottom: 0;
+        }
+
+        .main-spre .main-spinfo .img-wrap {
+            overflow: hidden;
+            margin-bottom: 30px;
+            aspect-ratio: 16/10;
+            background: #eee;
+            border-radius: 2px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .main-spre .main-spinfo .img-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .main-spre .main-spinfo .img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .main-spre .main-spinfo .txt-wrap {
+            padding-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .main-spre .main-spinfo .txt-wrap .left {
+            width: 75%;
+        }
+
+        .main-spre .main-spinfo .txt-wrap .right {
+            width: 25%;
+            text-align: right;
+        }
+
+        .main-spre .main-spinfo .txt-wrap h4 {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: #7a6e67;
+            line-height: 1;
+        }
+
+        .main-spre .main-spinfo .txt-wrap h4 small {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            color: #999;
+            font-weight: 300;
+            margin-left: 12px;
+        }
+
+        .main-spre .main-spinfo .txt-wrap p {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #777;
+            font-family: var(--font-kor);
+        }
+
+        .main-spre .main-spinfo .txt-wrap a {
+            font-family: var(--font-eng);
+            display: inline-block;
+            font-size: 12px;
+            height: 38px;
+            line-height: 36px;
+            border: solid #957b5d;
+            border-width: 1px 0 1px 0;
+            padding: 0 18px;
+            color: #957b5d;
+            transition: 0.4s;
+            letter-spacing: 1px;
+        }
+
+        .main-spre .main-spinfo .txt-wrap a:hover {
+            background: #957b5d;
+            color: #fff;
+        }
+
+        .main-spre .main-spinfo .txt-wrap a i {
+            margin-left: 8px;
+            font-size: 10px;
+            vertical-align: middle;
+        }
+
+        .end-rev {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            clear: both;
+            margin-top: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .end-rev .bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .end-rev .txt {
+            position: relative;
+            width: 100%;
+            text-align: center;
+            color: #8b826e;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .end-rev .txt h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #2d2620;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .end-rev .txt p {
+            font-family: var(--font-eng);
+            font-size: 14px;
+            font-weight: 300;
+            margin: 15px 0 35px 0;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            color: #998c84;
+            text-transform: uppercase;
+        }
+
+        .end-rev .txt a {
+            font-family: var(--font-eng);
+            border: 1px solid #8b826e;
+            padding: 13px 45px;
+            border-radius: 40px;
+            color: #8b826e;
+            transition: 0.4s;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .end-rev .txt a:hover {
+            background: #8b826e;
+            color: #fff;
+            border-color: #8b826e;
+        }
+
+        /* =========================================
+           [공통 HTML 모듈 - Footer SNSBOOST Style] 
+        ========================================= */
+        .sns-footer {
+            padding: 60px 20px;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-left .company-name {
+            font-family: var(--font-eng);
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-left .company-info {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            line-height: 1.8;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .footer-left .company-info span {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-kor);
+            font-size: 13px;
+            color: #555;
+            transition: 0.3s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--point-color);
+        }
+
+        .footer-right .copyright {
+            font-family: var(--font-eng);
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+                height: 70px;
+                background: transparent;
+                align-items: center;
+                transition: all 0.3s ease;
+                border-bottom: 1px solid transparent;
+            }
+
+            .header.scrolled {
+                background: rgba(255, 255, 255, 0.95);
+                border-bottom: 1px solid #eee;
+            }
+
+            .header .logo {
+                font-size: 18px;
+                color: #fff !important;
+                height: auto;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .logo {
+                color: #333 !important;
+            }
+
+            .gnb,
+            .util {
+                display: none;
+            }
+
+            .mobile-nav-group {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 100%;
+            }
+
+            .mobile-quick-links {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .mobile-quick-links a {
+                color: #fff;
+                font-size: 18px;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+            }
+
+            .header.scrolled .mobile-quick-links a {
+                color: #333;
+            }
+
+            .menu-btn {
+                display: flex;
+                color: #fff !important;
+                transition: color 0.3s ease;
+            }
+
+            .header.scrolled .menu-btn {
+                color: #333 !important;
+            }
+        }
+
+        /* =========================================
+           [반응형 인터페이스 중단점]
+        ========================================= */
+        @media all and (max-width: 1375px) {
+            .full-img .con1 .main-tit h2 {
+                font-size: 44px;
+            }
+
+            .main-roompre .tit-wrap .tit h2,
+            .main-spre .tit-wrap .tit h2 {
+                font-size: 44px;
+            }
+
+            .main-roompre .tit-wrap .tit h2 span.small-txt,
+            .main-spre .tit-wrap .tit h2 span.small-txt {
+                font-size: 50px;
+            }
+        }
+
+        @media all and (max-width: 1025px) {
+            .full-img .con1 .scroll-down {
+                display: none;
+            }
+
+            .main-roompre .tit-wrap,
+            .main-spre .tit-wrap {
+                width: 100%;
+                float: none;
+                text-align: center;
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+
+            .main-roompre .tit-wrap .tit h2,
+            .main-spre .tit-wrap .tit h2 {
+                text-align: center;
+                margin-top: 20px;
+                font-size: 38px;
+            }
+
+            .main-roompre .tit-wrap .tit h2 span.small-txt,
+            .main-spre .tit-wrap .tit h2 span.small-txt {
+                font-size: 44px;
+            }
+
+            .main-roompre .tit-wrap .control-btn {
+                margin-top: 40px;
+                text-align: center;
+            }
+
+            .main-roompre .slide-main-frame,
+            .main-spre .main-spinfo {
+                width: 100%;
+                float: none;
+                padding-left: 0;
+            }
+
+            .main-spre .main-spinfo::before {
+                display: none;
+            }
+
+            .main-roompre .slide-main-frame .room-preview-slide {
+                margin: 0 auto;
+                width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+
+        @media all and (max-width: 780px) {
+            .full-img .con1 {
+                height: 65vh;
+                min-height: 420px;
+            }
+
+            .full-img .con1 .main-tit h3 {
+                font-size: 13px;
+            }
+
+            .full-img .con1 .main-tit h3:before,
+            .full-img .con1 .main-tit h3:after {
+                width: 60px;
+            }
+
+            .full-img .con1 .main-tit h2 {
+                font-size: 32px;
+                letter-spacing: 5px;
+                margin-bottom: 25px;
+            }
+
+            .pro-top-line {
+                max-width: 90%;
+                margin-bottom: 20px;
+                font-size: 11px;
+            }
+
+            .pro-main-head {
+                font-size: 32px;
+                letter-spacing: 4px;
+            }
+
+            .pro-sub-head {
+                font-size: 10px;
+                letter-spacing: 2px;
+                max-width: 90%;
+            }
+
+            .con2 .intro-section .intro-tit .middle-divider {
+                height: 35px;
+                margin: 40px auto;
+            }
+
+            .pro-korean-desc {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .con2 .intro-section .intro-txt {
+                margin-top: 40px;
+            }
+
+            .main-roompre,
+            .main-spre {
+                margin: 80px auto;
+            }
+
+            .main-roompre .tit-wrap .tit h2,
+            .main-spre .tit-wrap .tit h2 {
+                font-size: 32px;
+            }
+
+            .main-roompre .tit-wrap .tit h2 span.small-txt,
+            .main-spre .tit-wrap .tit h2 span.small-txt {
+                font-size: 36px;
+            }
+
+            .main-spre .main-spinfo .info-wrap {
+                margin-bottom: 50px;
+            }
+
+            .main-spre .main-spinfo .txt-wrap {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .main-spre .main-spinfo .txt-wrap .left,
+            .main-spre .main-spinfo .txt-wrap .right {
+                width: 100%;
+                text-align: left;
+            }
+
+            .end-rev {
+                height: 300px;
+                margin-top: 60px;
+            }
+
+            .end-rev .txt h2 {
+                font-size: 17px;
+                line-height: 1.5;
+            }
+
+            .end-rev .txt p {
+                font-size: 12px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="logo"><a href="index.html">TEMPLATE A</a></div>
+
+        <ul class="gnb" id="pcMenu">
+            <li>
+                <a href="prologue_exterior.html">PROLOGUE</a>
+                <ul class="sub-menu">
+                    <li><a href="prologue_exterior.html">외부풍경</a></li>
+                    <li><a href="prologue_location.html">오시는길</a></li>
+                    <li><a href="prologue_travel.html">주변 여행지</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="room_1.html">ROOM</a>
+                <ul class="sub-menu">
+                    <li><a href="room_1.html">ROOM 1</a></li>
+                    <li><a href="room_2.html">ROOM 2</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="special_pool.html">SPECIAL</a>
+                <ul class="sub-menu">
+                    <li><a href="special_pool.html">야외수영장</a></li>
+                    <li><a href="special_bbq.html">개별바베큐장</a></li>
+                    <li><a href="special_campfire.html">불멍</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reservation_guide.html">예약정보</a>
+                <ul class="sub-menu">
+                    <li><a href="reservation_guide.html">예약안내</a></li>
+                    <li><a href="https://ddnayo.com/" target="_blank">실시간 예약 (떠나요)</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="util">
+            <ul class="util-menu">
+                <li><a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i> 실시간예약</a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i> 인스타그램</a></li>
+                <li><a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i> 전화예약</a></li>
+            </ul>
+        </div>
+
+        <div class="mobile-nav-group">
+            <div class="mobile-quick-links">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="menu-btn" id="menuBtn">
+                <div class="lines"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mo-header">
+            <button class="mo-close" id="closeBtn">
+                <div class="mo-close-icon"></div>
+                <span>CLOSE</span>
+            </button>
+            <div class="mo-logo">TEMPLATE A</div>
+            <div class="mo-util">
+                <a href="https://ddnayo.com/" target="_blank"><i class="fa-regular fa-clock"></i><span>예약</span></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i><span>인스타</span></a>
+                <a href="tel:010-0000-0000"><i class="fa-solid fa-phone"></i><span>전화</span></a>
+            </div>
+        </div>
+
+        <div class="mo-body">
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='prologue_exterior.html'">PROLOGUE</h3>
+                <div class="mo-sub">
+                    <a href="prologue_exterior.html">외부풍경</a>
+                    <a href="prologue_location.html">오시는길</a>
+                    <a href="prologue_travel.html">주변여행지</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='room_1.html'">ROOM</h3>
+                <div class="mo-sub">
+                    <a href="room_1.html">ROOM 1</a>
+                    <a href="room_2.html">ROOM 2</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='special_pool.html'">SPECIAL</h3>
+                <div class="mo-sub">
+                    <a href="special_pool.html">야외수영장</a>
+                    <a href="special_bbq.html">개별바베큐장</a>
+                    <a href="special_campfire.html">불멍</a>
+                </div>
+            </div>
+            <div class="mo-nav-item">
+                <h3 onclick="location.href='reservation_guide.html'">예약정보</h3>
+                <div class="mo-sub">
+                    <a href="reservation_guide.html">예약안내</a>
+                    <a href="https://ddnayo.com/" target="_blank">실시간예약</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <div class="full-img">
+            <section class="con1">
+                <div class="swiper-container heroSwiper bg-img">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img
+                                src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1920&q=80"
+                                alt="Main 1"></div>
+                        <div class="swiper-slide"><img
+                                src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1920&q=80"
+                                alt="Main 2"></div>
+                    </div>
+                </div>
+
+                <div class="slide-box">
+                    <div class="main-tit fade-up">
+                        <h3>WELCOME TO</h3>
+                        <h2>PREMIUM STAY</h2>
+                    </div>
+                    <div class="scroll-down fade-up">
+                        <span class="arrow"></span>
+                        <h4>SCROLL DOWN</h4>
+                    </div>
+                </div>
+
+                <div class="swiper-button-prev hero-btn"></div>
+                <div class="swiper-button-next hero-btn"></div>
+            </section>
+        </div>
+
+        <div class="main-wrap">
+
+            <figure class="con2">
+                <section class="intro-section">
+                    <div class="intro-tit fade-up">
+
+                        <div class="pro-top-line">
+                            <span>PREMIUM</span>
+                            <div class="line-decor"></div>
+                            <span>PENSION</span>
+                        </div>
+
+                        <div class="pro-main-head">MAKE THE MOMENT</div>
+
+                        <div class="pro-sub-head">A SPECIAL EXPERIENCE, NOT JUST A SIMPLE REST.</div>
+
+                        <span class="middle-divider"></span>
+
+                        <div class="pro-korean-desc">
+                            바쁜 흐름에서 벗어나 오롯이 마주하는 우리들만의 시간,<br>
+                            바람과 자연이 숨 쉬는 이곳에서 머무는 모든 순간이 꿈결 같은 휴식이 됩니다.
+                        </div>
+
+                    </div>
+
+                    <div class="intro-txt fade-up">
+                        <div class="vid-wrap">
+                            <div class="iframe-box">
+                                <iframe
+                                    src="https://player.vimeo.com/video/982282156?autoplay=1&loop=1&background=1&muted=1"
+                                    frameborder="0" allow="autoplay; fullscreen"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </figure>
+
+            <div class="main-roompre">
+                <div class="tit-wrap fade-up">
+                    <div class="tit">
+                        <h2>ROOMS <span class="small-txt">PREVIEW</span></h2>
+                    </div>
+                    <p>단독 수영장과 대형 히노끼탕이 준비되어 있습니다.<br>한 폭의 그림 같은 공간에서<br>힐링과 행복의 시간을 즐겨보세요.</p>
+                    <ul class="control-btn">
+                        <li><a href="room_1.html" class="room-tab" data-index="0">ROOM 1</a></li>
+                        <li><a href="room_2.html" class="room-tab" data-index="1">ROOM 2</a></li>
+                    </ul>
+                </div>
+
+                <div class="slide-main-frame fade-up">
+                    <div class="room-preview-slide swiper-container idxSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img
+                                    src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+                                    alt="Room 1"></div>
+                            <div class="swiper-slide"><img
+                                    src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"
+                                    alt="Room 2"></div>
+                        </div>
+                        <div class="swiper-button-prev room-btn"></div>
+                        <div class="swiper-button-next room-btn"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-spre">
+                <div class="tit-wrap fade-up">
+                    <div class="tit">
+                        <h2>SPECIAL <span class="small-txt">PREVIEW</span></h2>
+                    </div>
+                    <p>평온하고 느긋하게 흘러가는 시간,<br>'쉼'을 만날 수 있도록 준비하였습니다.<br>그대와 사랑하는 사람과 만들어가는<br>추억으로 오래동안 기억에 남기를 바라봅니다.
+                    </p>
+                </div>
+
+                <div class="main-spinfo">
+                    <div class="info-wrap fade-up">
+                        <div class="img-wrap"><img
+                                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+                                alt="실내수영장"></div>
+                        <div class="txt-wrap">
+                            <div class="left">
+                                <h4>SWIMMING POOL <small># 실내수영장</small></h4>
+                                <p>사계절 내내 온수에서 프라이빗하게 즐기는 단독 실내 수영장 공간입니다.</p>
+                            </div>
+                            <div class="right">
+                                <a href="special_pool.html">VIEW MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-wrap fade-up">
+                        <div class="img-wrap"><img
+                                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
+                                alt="야외바베큐장"></div>
+                        <div class="txt-wrap">
+                            <div class="left">
+                                <h4>BARBECUE <small># 야외 바베큐장</small></h4>
+                                <p>자연의 풍경과 맑은 공기를 마주하며 즐기는 고급 개별 바베큐 구역입니다.</p>
+                            </div>
+                            <div class="right">
+                                <a href="special_bbq.html">VIEW MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-wrap fade-up">
+                        <div class="img-wrap"><img
+                                src="https://images.unsplash.com/photo-1496080174650-637e3f22fa03?auto=format&fit=crop&w=1200&q=80"
+                                alt="불멍존"></div>
+                        <div class="txt-wrap">
+                            <div class="left">
+                                <h4>CAMPFIRE <small># 불멍</small></h4>
+                                <p>타닥타닥 타오르는 장작 소리와 함께 깊어가는 밤의 감성을 즐겨보세요.</p>
+                            </div>
+                            <div class="right">
+                                <a href="special_campfire.html">VIEW MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="end-rev">
+                <div class="bg"></div>
+                <div class="txt fade-up">
+                    <h2>단독 개별 수영장 & 대형 히노끼탕이 준비된<br>" 프리미엄 풀빌라, 코리아트래블 풀빌라 "</h2>
+                    <p>I hope that today's day is as beautiful as a dream.</p>
+                    <a href="reservation_guide.html">RESERVATION</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <footer class="sns-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p class="company-name">[사업자명]</p>
+                <p class="company-info">
+                    <span>주소 : [주소]</span>
+                    <span>사업자등록번호 : [사업자번호]</span><br>
+                    <span>통신판매업신고번호 : [통판신고번호]</span>
+                    <span>대표전화 : 010-0000-0000</span>
+                </p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+                <p class="copyright">&copy; [사업자명]. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        /* 공통 헤더 및 모바일 토글 액션 */
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        menuBtn.addEventListener('click', () => {
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        /* 인터랙션 스크롤 옵저버 */
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.05 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        /* 메인 히어로 배경 슬라이드쇼 */
+        var heroSwiper = new Swiper(".heroSwiper", {
+            loop: true,
+            effect: "fade",
+            speed: 1500,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            navigation: {
+                nextEl: '.swiper-button-next.hero-btn',
+                prevEl: '.swiper-button-prev.hero-btn',
+            }
+        });
+
+        /* 객실 룸 전환 및 실시간 활성화 볼드체 동기화 */
+        var idxSwiper = new Swiper(".idxSwiper", {
+            loop: true,
+            speed: 800,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            on: {
+                slideChange: function () {
+                    $('.control-btn li a').removeClass('active');
+                    $('.control-btn li').eq(this.realIndex).find('a').addClass('active');
+                }
+            }
+        });
+
+        $('.control-btn li a').on('click', function (e) {
+            e.preventDefault();
+            let targetIndex = $(this).parent().index();
+            idxSwiper.slideToLoop(targetIndex);
+        });
+    </script>
+</body>
+
+</html>
